@@ -1,6 +1,6 @@
 # Dropic Landing Page
 
-A responsive fashion landing page with an interactive Discover preview, a brand section, a support form and draft legal notices.
+A focused fashion landing page with a prominent logo, an interactive Discover preview, a brand download link, a support form and draft legal notices.
 
 ## Run locally
 

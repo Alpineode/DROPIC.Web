@@ -35,7 +35,7 @@ const detail = document.querySelector("#detail-dialog");
 function showDetail(index) {
   const item = items[index];
   const content = document.querySelector("#detail-content");
-  content.innerHTML = `<img class="detail-image" src="assets/${item.image}" alt="${item.alt}"><p class="eyebrow">DROPIC / PREVIEW</p><h2>${item.title}</h2><p>${item.description}</p><h3>Linked pieces</h3><ul>${item.pieces.map(p => `<li>${p}</li>`).join("")}</ul><div class="detail-actions"><button id="like-action" aria-pressed="${liked.has(index)}">♥ Like</button><button id="save-action" aria-pressed="${saved.has(index)}">Save</button></div><p class="notice">Example look from the Discover feed preview.</p>`;
+  content.innerHTML = `<img class="detail-image" src="assets/${item.image}" alt="${item.alt}"><p class="eyebrow">DISCOVER PREVIEW</p><h2>${item.title}</h2><p>${item.description}</p><h3>Linked pieces</h3><ul>${item.pieces.map(p => `<li>${p}</li>`).join("")}</ul><div class="detail-actions"><button id="like-action" aria-pressed="${liked.has(index)}">♥ Like</button><button id="save-action" aria-pressed="${saved.has(index)}">Save</button></div><p class="notice">Example look from the Discover feed preview.</p>`;
   for (const [id, collection] of [["like-action",liked],["save-action",saved]]) {
     content.querySelector("#"+id).addEventListener("click", e => {
       if (collection.has(index)) collection.delete(index); else collection.add(index);
@@ -58,7 +58,7 @@ function showLegal(kind) {
   const pages = {
     imprint: `<h2>Legal Notice</h2>${draft}<h3>Website operator</h3><p>${name}<br>${address}</p><h3>Representative</h3><p>${rep}</p><h3>Contact</h3><p>${email}</p><h3>Registration</h3><p>${field(config.register,"[Registration details, if applicable]")}</p>`,
     privacy: `<h2>Privacy Notice</h2>${draft}<h3>Data controller</h3><p>${name}<br>${address}<br>${privacy}</p><h3>Support enquiries</h3><p>When you submit the form, your name, email address, subject and message are stored to respond to your enquiry. Data should be deleted when no longer needed, subject to applicable retention requirements.</p><h3>Cookies and preview</h3><p>This version of the website does not set cookies. Likes in the preview are held in memory only for the current session.</p><h3>Hosting</h3><p>Technical connection data may be processed when you visit the website. Hosting provider and location: ${field(config.hostingProvider,"[Hosting provider]")} / ${field(config.hostingLocation,"[Location]")}.</p><h3>Your rights</h3><p>Depending on applicable law, you may request access, correction or deletion and lodge a complaint with the relevant data protection authority. Contact us using the details above.</p><h3>External links</h3><p>The respective provider's privacy notice applies when you open the App Store.</p>`,
-    terms: `<h2>Terms of Use</h2>${draft}<h3>Scope</h3><p>This website introduces Dropic. The interactive Discover preview illustrates the app concept. The featured pieces cannot be purchased here.</p><h3>App and purchases</h3><p>The terms provided in the app and the relevant sellers' information apply to app use and purchases. Statutory consumer rights remain unaffected.</p><h3>Content</h3><p>Editorial content and brand identifiers may be protected by copyright or trademark law.</p><h3>Contact</h3><p>For questions about this website, contact the operator at ${email}.</p>`
+    terms: `<h2>Terms of Use</h2>${draft}<h3>Scope</h3><p>This website introduces the app. The interactive Discover preview illustrates the app concept. The featured pieces cannot be purchased here.</p><h3>App and purchases</h3><p>The terms provided in the app and the relevant sellers' information apply to app use and purchases. Statutory consumer rights remain unaffected.</p><h3>Content</h3><p>Editorial content and brand identifiers may be protected by copyright or trademark law.</p><h3>Contact</h3><p>For questions about this website, contact the operator at ${email}.</p>`
   };
   document.querySelector("#legal-content").innerHTML = pages[kind];
   legal.showModal();
@@ -70,22 +70,9 @@ document.querySelectorAll("dialog").forEach(dialog => {
 });
 document.querySelectorAll(".store-link").forEach(link => {
   link.href = config.appStoreUrl;
-  link.title = config.appStoreUrl.includes("/search?") ? "Search for Dropic in the App Store" : "Open Dropic in the App Store";
+  link.title = config.appStoreUrl.includes("/search?") ? "Open App Store search" : "Download the app";
 });
 document.querySelector("#store-note").hidden = !config.appStoreUrl.includes("/search?");
-const toggle = document.querySelector(".menu-toggle");
-const nav = document.querySelector("#navigation");
-toggle.addEventListener("click", () => {
-  const open = nav.classList.toggle("open");
-  toggle.setAttribute("aria-expanded",String(open));
-  toggle.setAttribute("aria-label",open ? "Close menu" : "Open menu");
-});
-nav.querySelectorAll("a").forEach(a => a.addEventListener("click", () => {
-  nav.classList.remove("open"); toggle.setAttribute("aria-expanded","false"); toggle.setAttribute("aria-label","Open menu");
-}));
-document.querySelector("#brand-contact").addEventListener("click", () => {
-  document.querySelector('[name="subject"]').value = "Brand enquiry";
-});
 document.querySelector("#contact-form").addEventListener("submit", async e => {
   e.preventDefault();
   const form = e.currentTarget, status = document.querySelector("#form-status"), submit = form.querySelector('[type="submit"]');
