@@ -1,6 +1,6 @@
-// Vor Veröffentlichung mit den tatsächlichen Angaben ergänzen.
+// Complete these fields before publication.
 window.DROPIC_CONFIG = {
-  appStoreUrl: "https://apps.apple.com/de/search?term=Dropic",
+  appStoreUrl: "https://apps.apple.com/us/search?term=Dropic",
   companyName: "Alpineode",
   legalName: "",
   address: "",

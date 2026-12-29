@@ -23,7 +23,7 @@ const server = http.createServer(async (req,res) => {
       try { data = JSON.parse(body); } catch { return reply(res,400,'{"ok":false}'); }
       const name = String(data.name || "").trim(), email = String(data.email || "").trim();
       const message = String(data.message || "").trim(), subject = String(data.subject || "");
-      if (!name || name.length > 120 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254 || !message || message.length > 5000 || !["Allgemeine Anfrage","Brand anmelden","Feedback"].includes(subject) || !data.consent)
+      if (!name || name.length > 120 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254 || !message || message.length > 5000 || !["App support","General question","Brand enquiry","Feedback"].includes(subject) || !data.consent)
         return reply(res,400,'{"ok":false}');
       await mkdir(dataDir,{recursive:true});
       await appendFile(path.join(dataDir,"messages.jsonl"), JSON.stringify({receivedAt:new Date().toISOString(),name,email,subject,message})+"\n","utf8");

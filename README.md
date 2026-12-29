@@ -1,34 +1,36 @@
-# Dropic Landingpage
+# Dropic Landing Page
 
-Responsive Fashion-Landingpage mit Discover-Vorschau, Brand-Bereich, Kontaktformular und rechtlichen Entwürfen.
+A responsive fashion landing page with an interactive Discover preview, a brand section, a support form and draft legal notices.
 
-## Lokal starten
+## Run locally
 
-Node.js 18 oder neuer installieren. Im Ordner `dropic` ausführen
+Install Node.js 18 or newer, then run from the repository root
 
 ```sh
 npm start
 ```
 
-Danach http://localhost:3000 öffnen. Es sind keine zusätzlichen Pakete nötig.
+Open http://localhost:3000. No additional packages are required.
 
-## Inhalte anpassen
+## Customize
 
-In `config.js` die direkte App-Store-URL sowie den vollständigen rechtlichen Namen, Anschrift, Vertretung, Kontaktadresse, gegebenenfalls Registerangaben und Hosting-Daten eintragen. Bis dahin führt der App-Store-Button zur Suche nach Dropic. Die rechtlichen Texte in `app.js` sind Entwürfe und müssen vor Veröffentlichung anhand des Sitzes, der Zielmärkte und der tatsächlichen Verarbeitung geprüft und vervollständigt werden. Die Schreibweise Alpineode stammt aus der Anfrage und sollte bestätigt werden.
+Edit `config.js` to set the direct App Store URL, legal company name, address, representative, contact email, registration details and hosting information. Until a direct URL is supplied, the button opens an App Store search for Dropic.
 
-Texte und Seitenstruktur stehen in `index.html`, Gestaltung in `style.css`. Die Vorschau-Beispiele stehen in `app.js`. Logo und Bilder liegen in `assets/`.
+The legal notices in `app.js` are drafts. Complete and review them for the applicable jurisdictions and actual data processing before publication.
 
-## Kontaktformular
+Page content is in `index.html`, styling in `style.css`, and preview items in `app.js`. Logos and images are in `assets/`. The supplied Dropic wordmark uses the original logo artwork. All other text uses Arial with a standard sans-serif fallback.
 
-Der mitgelieferte Node-Server speichert eingehende Nachrichten als einzelne JSON-Zeilen in `.dropic-data/messages.jsonl`. Es erfolgt kein automatischer E-Mail-Versand. Mit `DROPIC_DATA_DIR` kann ein anderer Speicherort eingestellt werden. Den Ordner nur für befugte Personen zugänglich halten und eine passende Löschfrist festlegen. Die Website muss über den Server laufen, damit das Formular funktioniert. Bei rein statischem Hosting ist ein eigener Formular-Endpunkt erforderlich.
+## Support form
 
-Für einen gehosteten Betrieb können `PORT` und `HOST` gesetzt werden. Der Server bindet standardmäßig nur lokal. Vor öffentlichem Betrieb Hosting, Betriebsabläufe und Datenschutz passend zur Umgebung einrichten. Den Nachrichtenordner persistent und außerhalb öffentlich ausgelieferter Dateien halten.
+The included Node server saves submissions as JSON lines in `.dropic-data/messages.jsonl`. It does not send email automatically. Set `DROPIC_DATA_DIR` to choose a different storage location. Define a suitable retention period for messages.
 
-## Bildmaterial
+The form requires the Node server. Static-only hosting needs a separate form endpoint. Set `PORT` and `HOST` for hosted environments. The server defaults to local access. Configure hosting and data handling for the intended deployment.
 
-Dropic-Logo und Icon sowie das Alpineode-Icon stammen aus den bereitgestellten Dateien. Die Fashion-Fotos sind illustrative Unsplash-Bilder. Sie dienen als Platzhalter für eigene Kampagnen. Vor Veröffentlichung Nutzungsrechte, abgebildete Personen und sichtbare Marken für den konkreten Einsatz prüfen.
+## Images
 
-Bildquellen über images.unsplash.com
+The Dropic logo and icon and Alpineode icon come from the supplied brand files. Fashion photographs are illustrative Unsplash images. Review usage rights, depicted people and visible brands for the intended campaign before launch.
+
+Image IDs from images.unsplash.com
 
 - hero: photo-1529139574466-a303027c1d8b
 - editorial: photo-1515886657613-9f3515b0c78f
@@ -37,4 +39,4 @@ Bildquellen über images.unsplash.com
 - jewelry: photo-1535632066927-ab7c9ab60908
 - shirt: photo-1523398002811-999ca8dec234
 
-Unsplash-Lizenz: https://unsplash.com/license
+Unsplash license: https://unsplash.com/license
