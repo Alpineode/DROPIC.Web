@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#ffffff">
-<meta name="description" content="Discover independent fashion brands, inspiring looks and upcoming drops with Dropic.">
-<title>Dropic — Discover your next favorite brand</title>
+<meta name="description" content="Buy from independent fashion labels or sell your collection on Dropic.">
+<title>Dropic — Buy &amp; Sell</title>
 <link rel="icon" href="assets/dropic-icon.png">
 <link rel="stylesheet" href="style.css">
 <script src="config.js" defer></script>
@@ -21,7 +21,7 @@
 <header class="site-header">
   <div class="header-inner">
     <a class="wordmark" href="#top" aria-label="Dropic home"><img src="assets/dropic-logo.png" alt="Dropic"></a>
-    <nav aria-label="Main navigation"><a href="#discover">Discover</a><a href="#support">Support</a></nav>
+    <nav aria-label="Main navigation"><a href="#buy">Buy</a><a href="#sell">Sell</a><a href="#support">Support</a></nav>
     <a class="header-cta store-link" href="https://apps.apple.com/us/search?term=Dropic" target="_blank" rel="noopener">Download <svg><use href="#up"/></svg></a>
   </div>
 </header>
@@ -29,31 +29,26 @@
 <section class="hero">
   <div class="hero-copy">
     <h1><img class="hero-logo" src="assets/dropic-logo.png" alt="Dropic"></h1>
-    <h2>Discover independent fashion.</h2>
-    <p>Find new brands, shop looks and sell your own collection.</p>
     <div class="hero-actions">
       <a class="store-button store-link" href="https://apps.apple.com/us/search?term=Dropic" target="_blank" rel="noopener"><svg class="apple"><use href="#apple"/></svg><span><small>Download on the</small><strong>App Store</strong></span><svg class="button-arrow"><use href="#up"/></svg></a>
     </div>
-    <p class="brand-download">For brands <a class="store-link" href="https://apps.apple.com/us/search?term=Dropic" target="_blank" rel="noopener">Download the app to sell <svg><use href="#up"/></svg></a></p>
-    <p class="store-note" id="store-note">Opens App Store search.</p>
   </div>
   <div class="hero-art">
     <img class="hero-photo" src="assets/hero.jpg" alt="Fashion editorial look">
-    <img class="hero-inset" src="assets/editorial.jpg" alt="Matching fashion set">
   </div>
 </section>
-<section id="discover" class="discover section-wrap">
-  <div class="section-top"><h2>Discover</h2>
-    <div class="filters" role="group" aria-label="Filter Discover">
-      <button class="filter active" data-filter="all" aria-pressed="true">All</button>
-      <button class="filter" data-filter="product" aria-pressed="false">Products</button>
-      <button class="filter" data-filter="inspiration" aria-pressed="false">Inspiration</button>
-    </div>
-  </div>
-  <div class="feed" id="feed"></div>
+<section class="categories" aria-label="Buy and sell">
+  <article id="buy" class="category buy">
+    <h2>Buy on <img class="inline-logo" src="assets/dropic-logo.png" alt="Dropic"></h2>
+    <p>Small labels. Rare finds. Clothes you won’t see everywhere.</p>
+  </article>
+  <article id="sell" class="category sell">
+    <h2>Sell on <img class="inline-logo" src="assets/dropic-logo.png" alt="Dropic"></h2>
+    <p>Small label? Get seen, reach new customers and sell your collection.</p>
+  </article>
 </section>
 <section id="support" class="contact section-wrap">
-  <div><h2>Support &amp; Questions</h2><p>Need help? Send us a message.</p></div>
+  <div><h2>Support &amp; Questions</h2></div>
   <form id="contact-form">
     <label>Your name<input name="name" autocomplete="name" required maxlength="120" placeholder="Name"></label>
     <label>Email<input name="email" type="email" autocomplete="email" required maxlength="254" placeholder="you@example.com"></label>
@@ -72,7 +67,6 @@
   </div>
   <div class="footer-bottom"><span>© <span id="year"></span></span><span class="company"><img src="assets/alpine-icon.png" alt=""> Alpineode</span></div>
 </footer>
-<dialog id="detail-dialog"><button class="close" aria-label="Close">×</button><div id="detail-content"></div></dialog>
 <dialog id="legal-dialog"><button class="close" aria-label="Close">×</button><div id="legal-content"></div></dialog>
 </body>
 </html>

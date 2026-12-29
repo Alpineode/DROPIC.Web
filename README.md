@@ -1,6 +1,6 @@
 # Dropic Landing Page
 
-A focused fashion landing page with a prominent logo, an interactive Discover preview, a brand download link, a support form and draft legal notices.
+A minimal fashion landing page with a prominent logo, buy and sell sections, a download link, a support form and draft legal notices.
 
 ## Run locally
 
@@ -18,7 +18,7 @@ Edit `config.js` to set the direct App Store URL, legal company name, address, r
 
 The legal notices in `app.js` are drafts. Complete and review them for the applicable jurisdictions and actual data processing before publication.
 
-Page content is in `index.html`, styling in `style.css`, and preview items in `app.js`. Logos and images are in `assets/`. The supplied Dropic wordmark uses the original logo artwork. All other text uses Arial with a standard sans-serif fallback.
+Page content is in `index.html`, styling in `style.css`, and form and legal interactions in `app.js`. Logos and images are in `assets/`. The supplied Dropic wordmark uses the original logo artwork. All other text uses Arial with a standard sans-serif fallback.
 
 ## Support form
 
