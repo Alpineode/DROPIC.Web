@@ -194,3 +194,25 @@ dialog p { line-height: 1.5; margin-bottom: 10px; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation: none !important; transition: none !important; }
 }
+
+/* Buy and sell panels */
+.category {
+  min-height: clamp(330px, 30vw, 490px);
+  padding: clamp(42px, 5.2vw, 88px) var(--pad);
+  justify-content: flex-start;
+}
+.bubble-icon {
+  display: block;
+  width: clamp(76px, 7vw, 112px);
+  height: auto;
+  fill: currentColor;
+  stroke: none;
+  margin: -5px 0 clamp(18px, 2vw, 32px);
+}
+.category h2 { font-size: clamp(36px, 4.1vw, 68px); }
+.category p { max-width: 520px; }
+@media (max-width: 760px) {
+  .category { min-height: 0; padding: 32px var(--pad) 36px; }
+  .bubble-icon { width: 68px; margin: 0 0 16px; }
+  .category h2 { font-size: clamp(32px, 8.5vw, 48px); }
+}
