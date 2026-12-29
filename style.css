@@ -216,3 +216,50 @@ dialog p { line-height: 1.5; margin-bottom: 10px; }
   .bubble-icon { width: 68px; margin: 0 0 16px; }
   .category h2 { font-size: clamp(32px, 8.5vw, 48px); }
 }
+
+/* Interactive details */
+.category, .hero-art { position: relative; isolation: isolate; overflow: hidden; }
+.category::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(circle at var(--pointer-x, 50%) var(--pointer-y, 50%), #00000012, transparent 55%);
+  opacity: 0;
+  transition: opacity .35s ease;
+  pointer-events: none;
+}
+.sell::before { background: radial-gradient(circle at var(--pointer-x, 50%) var(--pointer-y, 50%), #ffffff26, transparent 55%); }
+.category .bubble-icon, .support-icon { transition: transform .35s cubic-bezier(.2,.8,.2,1); transform-origin: center; }
+.support-icon { width: clamp(76px, 7vw, 112px); }
+.support-heading .bubble-icon { margin: -5px 0 20px; }
+@media (hover: hover) and (pointer: fine) {
+  .category:hover::before { opacity: 1; }
+  .category:hover .bubble-icon, .support-heading:hover .bubble-icon { transform: translateY(-5px) rotate(-7deg) scale(1.08); }
+  .hero-photo { transition: transform .7s cubic-bezier(.2,.75,.2,1); }
+  .hero-art:hover .hero-photo { transform: scale(1.045); }
+}
+.header-cta, .store-button, .submit-button {
+  position: relative;
+  overflow: hidden;
+  transition: transform .2s ease, background .2s ease;
+}
+.header-cta::after, .store-button::after, .submit-button::after {
+  content: "";
+  position: absolute;
+  inset: -40% auto -40% -65%;
+  width: 35%;
+  background: linear-gradient(90deg, transparent, #ffffff35, transparent);
+  transform: skewX(-22deg);
+  transition: left .55s ease;
+  pointer-events: none;
+}
+.header-cta:hover::after, .store-button:hover::after, .submit-button:hover::after { left: 125%; }
+.header-cta:active, .store-button:active, .submit-button:active { transform: scale(.97); }
+@media (max-width: 760px) {
+  .support-icon { width: 68px; }
+  .support-heading .bubble-icon { margin: 0 0 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .category::before, .bubble-icon, .hero-photo, .header-cta, .store-button, .submit-button { transition: none !important; }
+}

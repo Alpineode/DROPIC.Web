@@ -40,3 +40,15 @@ document.querySelector("#contact-form").addEventListener("submit", async e => {
   } finally { submit.disabled = false; }
 });
 document.querySelector("#year").textContent = new Date().getFullYear();
+
+// The spotlight follows the pointer only on devices with a fine pointer.
+if (window.matchMedia("(hover: hover) and (pointer: fine)").matches &&
+    !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  document.querySelectorAll(".category").forEach(panel => {
+    panel.addEventListener("pointermove", event => {
+      const bounds = panel.getBoundingClientRect();
+      panel.style.setProperty("--pointer-x", (event.clientX - bounds.left) + "px");
+      panel.style.setProperty("--pointer-y", (event.clientY - bounds.top) + "px");
+    });
+  });
+}
