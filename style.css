@@ -220,7 +220,7 @@ dialog p { line-height: 1.5; margin-bottom: 10px; }
 
 /* Static, responsive layout */
 html { scroll-behavior: auto; }
-*, *::before, *::after { animation: none !important; transition: none !important; }
+*, *::before, *::after { transition: none !important; }
 .hero, .categories, .contact { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 .hero-copy, .hero-art, .category, .contact > *, form { min-width: 0; }
 .hero-art { position: relative; overflow: hidden; }
@@ -251,4 +251,25 @@ html { scroll-behavior: auto; }
   :root { --pad: 16px; }
   .wordmark { width: 96px; }
   .category h2 { font-size: 29px; }
+}
+
+/* Logo-led opening */
+.hero-copy h1 { width: min(100%, 650px); }
+.hero-logo { transform-origin: 50% 60%; animation: logo-pop .85s cubic-bezier(.2,.75,.3,1) both; }
+@keyframes logo-pop {
+  0% { transform: scale(.86) rotate(-3deg); }
+  42% { transform: scale(1.045, .94) rotate(1.5deg); }
+  68% { transform: scale(.98, 1.035) rotate(-1deg); }
+  100% { transform: none; }
+}
+@media (max-width: 760px) {
+  .hero-copy { padding: 30px 4vw 26px; }
+  .hero-copy h1 { width: 100%; max-width: none; }
+  .hero-actions { margin-top: 18px; }
+}
+@media (min-width: 761px) and (max-width: 1100px) {
+  .hero-copy { padding-right: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-logo { animation: none !important; }
 }
