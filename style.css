@@ -523,3 +523,17 @@ html { scroll-behavior: auto; }
     margin-top: 24px;
   }
 }
+
+
+/* Hero positioning statement */
+.hero-positioning {
+  max-width: 620px;
+  margin: 14px auto 0;
+  color: #666;
+  font-size: 13px;
+  line-height: 1.5;
+  letter-spacing: .01em;
+}
+@media (max-width: 760px) {
+  .hero-positioning { max-width: 390px; font-size: 12px; margin-top: 12px; }
+}
