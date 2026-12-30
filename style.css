@@ -478,3 +478,48 @@ html { scroll-behavior: auto; }
     padding: 42px var(--pad) 44px;
   }
 }
+
+
+/* Full width centered hero */
+.hero {
+  display: block;
+  min-height: 0;
+}
+.hero-copy {
+  width: 100%;
+  min-height: min(720px, calc(100svh - 72px));
+  padding: clamp(70px, 10vw, 150px) var(--pad);
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.hero-copy .eyebrow {
+  justify-content: center;
+}
+.hero-copy h1 {
+  width: min(100%, 1180px);
+}
+.hero-logo {
+  width: 100%;
+}
+.hero-actions {
+  justify-content: center;
+  margin-top: clamp(28px, 4vw, 48px);
+}
+.hero-description {
+  max-width: 660px;
+  margin: 28px auto 0;
+}
+@media (max-width: 760px) {
+  .hero-copy {
+    min-height: min(620px, calc(100svh - 60px));
+    padding: 70px var(--pad);
+  }
+  .hero-copy h1 {
+    width: 100%;
+  }
+  .hero-description {
+    max-width: 440px;
+    margin-top: 24px;
+  }
+}
