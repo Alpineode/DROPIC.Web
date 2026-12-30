@@ -217,49 +217,38 @@ dialog p { line-height: 1.5; margin-bottom: 10px; }
   .category h2 { font-size: clamp(32px, 8.5vw, 48px); }
 }
 
-/* Interactive details */
-.category, .hero-art { position: relative; isolation: isolate; overflow: hidden; }
-.category::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: radial-gradient(circle at var(--pointer-x, 50%) var(--pointer-y, 50%), #00000012, transparent 55%);
-  opacity: 0;
-  transition: opacity .35s ease;
-  pointer-events: none;
-}
-.sell::before { background: radial-gradient(circle at var(--pointer-x, 50%) var(--pointer-y, 50%), #ffffff26, transparent 55%); }
-.category .bubble-icon, .support-icon { transition: transform .35s cubic-bezier(.2,.8,.2,1); transform-origin: center; }
+
+/* Static, responsive layout */
+html { scroll-behavior: auto; }
+*, *::before, *::after { animation: none !important; transition: none !important; }
+.hero, .categories, .contact { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.hero-copy, .hero-art, .category, .contact > *, form { min-width: 0; }
+.hero-art { position: relative; overflow: hidden; }
+.hero-photo { object-position: 50% 34%; }
 .support-icon { width: clamp(76px, 7vw, 112px); }
 .support-heading .bubble-icon { margin: -5px 0 20px; }
-@media (hover: hover) and (pointer: fine) {
-  .category:hover::before { opacity: 1; }
-  .category:hover .bubble-icon, .support-heading:hover .bubble-icon { transform: translateY(-5px) rotate(-7deg) scale(1.08); }
-  .hero-photo { transition: transform .7s cubic-bezier(.2,.75,.2,1); }
-  .hero-art:hover .hero-photo { transform: scale(1.045); }
+@media (min-width: 761px) and (max-width: 1100px) {
+  :root { --pad: clamp(20px, 3.5vw, 38px); }
+  .hero, .hero-art { min-height: clamp(350px, 43vw, 470px); }
+  .hero-copy { padding: 32px 20px 32px var(--pad); }
+  .category { min-height: 290px; padding: 32px var(--pad); }
+  .category h2 { font-size: clamp(25px, 3.8vw, 42px); }
+  .category p { font-size: 16px; }
+  .contact { gap: 32px; }
+  .contact h2 { font-size: clamp(30px, 4.2vw, 46px); }
 }
-.header-cta, .store-button, .submit-button {
-  position: relative;
-  overflow: hidden;
-  transition: transform .2s ease, background .2s ease;
-}
-.header-cta::after, .store-button::after, .submit-button::after {
-  content: "";
-  position: absolute;
-  inset: -40% auto -40% -65%;
-  width: 35%;
-  background: linear-gradient(90deg, transparent, #ffffff35, transparent);
-  transform: skewX(-22deg);
-  transition: left .55s ease;
-  pointer-events: none;
-}
-.header-cta:hover::after, .store-button:hover::after, .submit-button:hover::after { left: 125%; }
-.header-cta:active, .store-button:active, .submit-button:active { transform: scale(.97); }
 @media (max-width: 760px) {
+  .hero, .categories, .contact { grid-template-columns: minmax(0, 1fr); }
+  .hero { min-height: 0; }
+  .hero-art { width: 100%; aspect-ratio: 4 / 4.2; max-height: 520px; min-height: 0; }
+  .hero-photo { object-position: 50% 32%; }
+  .hero-copy { padding: 26px var(--pad); }
+  .hero-actions { margin-top: 18px; }
   .support-icon { width: 68px; }
   .support-heading .bubble-icon { margin: 0 0 12px; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .category::before, .bubble-icon, .hero-photo, .header-cta, .store-button, .submit-button { transition: none !important; }
+@media (max-width: 360px) {
+  :root { --pad: 16px; }
+  .wordmark { width: 96px; }
+  .category h2 { font-size: 29px; }
 }
