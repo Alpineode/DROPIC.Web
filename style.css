@@ -418,3 +418,34 @@ html { scroll-behavior: auto; }
  .drop-steps { margin-top: 24px; }
 }
 @media(prefers-reduced-motion:reduce) { .editorial-stamp { animation:none !important; } }
+
+
+/* Rounded DROPIC display typography */
+:root { --dropic-round: "Arial Rounded MT Bold", "Trebuchet MS", "Arial", sans-serif; }
+.manifesto-heading h2,
+.feature-copy h2,
+.drops-copy h2,
+.closing-cta h2 {
+  font-family: var(--dropic-round);
+  font-weight: 900;
+  letter-spacing: -.075em;
+  line-height: .94;
+}
+.manifesto-heading h2 em,
+.feature-copy h2 em,
+.drops-copy h2 em,
+.closing-cta h2 em {
+  font-family: Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -.06em;
+}
+.hero-description {
+  max-width: 430px;
+  margin-top: 26px;
+  font-size: clamp(16px, 1.35vw, 19px);
+  line-height: 1.55;
+  font-weight: 500;
+}
+@media(max-width:760px) {
+  .hero-description { max-width: 340px; margin-top: 22px; font-size: 16px; }
+}
