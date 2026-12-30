@@ -449,3 +449,32 @@ html { scroll-behavior: auto; }
 @media(max-width:760px) {
   .hero-description { max-width: 340px; margin-top: 22px; font-size: 16px; }
 }
+
+
+/* Hero alignment with the editorial page */
+.hero-copy {
+  background: var(--paper);
+}
+.hero-copy .eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #555;
+}
+.hero-copy .eyebrow::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  flex: 0 0 8px;
+  border-radius: 50%;
+  background: var(--lime);
+}
+.hero-description {
+  max-width: 450px;
+}
+@media (max-width: 760px) {
+  .hero-copy {
+    padding: 42px var(--pad) 44px;
+  }
+}
