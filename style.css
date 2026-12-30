@@ -273,3 +273,39 @@ html { scroll-behavior: auto; }
 @media (prefers-reduced-motion: reduce) {
   .hero-logo { animation: none !important; }
 }
+
+/* Fashion editorial palette */
+:root { --lime: #c4ff36; --lilac: #c7b8ff; }
+.hero-copy { background: var(--lime); }
+.hero-copy h1 { width: min(100%, 720px); }
+.hero-art { background: #555; }
+.editorial-stamp {
+  position: absolute;
+  right: clamp(16px, 2.5vw, 42px);
+  bottom: clamp(16px, 2.5vw, 42px);
+  width: clamp(84px, 9vw, 146px);
+  aspect-ratio: 1;
+  border: 1px solid #000;
+  border-radius: 50%;
+  background: var(--lime);
+  color: #000;
+  transform: rotate(-12deg);
+}
+.stamp-type { width: 100%; height: 100%; fill: currentColor; stroke: none; }
+.stamp-type text { font: 700 8.7px Arial, Helvetica, sans-serif; letter-spacing: .4px; }
+.editorial-stamp img {
+  position: absolute;
+  width: 38%;
+  height: 38%;
+  object-fit: contain;
+  left: 31%;
+  top: 31%;
+  filter: grayscale(1) brightness(0);
+}
+.buy { background: var(--lilac); }
+.contact { border-top: 1px solid #000; }
+.submit-button, .store-button { border-radius: 999px; }
+@media (max-width: 760px) {
+  .hero-copy h1 { width: 100%; }
+  .editorial-stamp { width: 84px; right: 14px; bottom: 14px; }
+}
