@@ -5,9 +5,9 @@ window.DROPIC_CONFIG = {
   legalName: "",
   address: "",
   representative: "",
-  email: "",
+  email: "info@dropic-app.com",
   register: "",
   hostingProvider: "",
   hostingLocation: "",
-  privacyContact: ""
+  privacyContact: "info@dropic-app.com"
 };
