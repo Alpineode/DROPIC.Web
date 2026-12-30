@@ -24,7 +24,7 @@ export default async function contact(request, response) {
   const subject = String(data.subject || "");
   const turnstileToken = String(data.turnstileToken || "");
   if (!name || name.length > 120 || email.length > 254 ||
-      !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email) ||
+      !/^[^\s@]+@[^\s@]+\\.[^\s@]+$/.test(email) ||
       !message || message.length > 5000 || !data.consent ||
       !["App support", "General question", "Selling as a brand", "Feedback"].includes(subject) ||
       !turnstileToken || turnstileToken.length > 2048) {
@@ -45,7 +45,7 @@ export default async function contact(request, response) {
     const ip = (typeof forwardedFor === "string" ? forwardedFor.split(",")[0].trim() : "") ||
       request.socket?.remoteAddress || "unknown";
     const ipHash = createHash("sha256").update(ip).digest("hex");
-    const redisUrl = UPSTASH_REDIS_REST_URL.replace(/\\/$/, "");
+    const redisUrl = UPSTASH_REDIS_REST_URL.replace(/\/$/, "");
     const redisHeaders = {Authorization: "Bearer " + UPSTASH_REDIS_REST_TOKEN};
 
     const limitResponse = await fetch(redisUrl + "/incr/dropic-contact:" + ipHash, {
@@ -87,7 +87,7 @@ export default async function contact(request, response) {
         to: [CONTACT_TO],
         reply_to: email,
         subject: "Dropic support: " + subject,
-        text: "Name: " + name + "\\nEmail: " + email + "\\n\\n" + message
+        text: "Name: " + name + "\nEmail: " + email + "\n\n" + message
       }),
       signal: AbortSignal.timeout(10000)
     });
