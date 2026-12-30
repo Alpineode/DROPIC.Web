@@ -34,7 +34,7 @@ document.querySelector("#contact-form").addEventListener("submit", async e => {
   try {
     const response = await fetch("/api/contact", {method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)});
     if (!response.ok) throw new Error("send");
-    form.reset(); status.textContent = "Thank you! Your message has been saved.";
+    form.reset(); status.textContent = "Thank you! Your message has been received.";
   } catch {
     status.textContent = "Your message could not be sent. Please try again later.";
   } finally { submit.disabled = false; }

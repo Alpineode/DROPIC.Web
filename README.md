@@ -40,3 +40,11 @@ Image IDs from images.unsplash.com
 - shirt: photo-1523398002811-999ca8dec234
 
 Unsplash license: https://unsplash.com/license
+
+## Deploy on Vercel
+
+The included vercel.json builds the static website into dist. Import the repository with the project root set to the repository root and the framework preset set to Other. Redeploy after changing settings.
+
+The /api/contact function sends support messages through Resend. Set RESEND_API_KEY, CONTACT_FROM (a sender on your verified domain), and CONTACT_TO (your support inbox) in the Vercel project environment variables, then redeploy. Without these settings the form returns an error. Keep the API key in Vercel environment variables only. The local Node server still stores messages locally.
+
+If the site still returns 500, check the deployment URL and the deployment's Function Logs in Vercel. The error reference alone does not identify the failing code.
