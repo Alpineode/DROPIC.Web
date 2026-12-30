@@ -69,31 +69,29 @@ Marketing nur im Rahmen der anwendbaren gesetzlichen Vorgaben und erforderlicher
 
 Wenn du das Kontaktformular verwendest, bearbeiten wir deinen Namen, deine E-Mail-Adresse, das gewählte Thema und deine Nachricht, um die Anfrage zu beantworten und den Support zu dokumentieren.
 
-Der technische Versand erfolgt über [RESEND ALS E-MAIL-DIENSTLEISTER BESTÄTIGEN]. Die Anfrage wird an info@dropic-app.com oder an die intern konfigurierte Supportadresse übermittelt. Die tatsächlichen Speicherorte, Unterauftragsbearbeiter und Aufbewahrungsfristen sind anhand der eingesetzten Anbieter zu ergänzen.
+Der technische Versand erfolgt über resend.com. Die Anfrage wird an info@dropic-app.com oder an die intern konfigurierte Supportadresse übermittelt. Die tatsächlichen Speicherorte, Unterauftragsbearbeiter und Aufbewahrungsfristen sind anhand der eingesetzten Anbieter zu ergänzen.
 
 ## 6. Zahlungsdienstleister
 
-Für Zahlungen und Auszahlungen wird [NAME UND KONKRETES PRODUKT DES ZAHLUNGSDIENSTLEISTERS] eingesetzt.
+Für Zahlungen und Auszahlungen wird Stripe eingesetzt.
 
 Der Zahlungsdienstleister kann Zahlungsdaten, Identitätsangaben, Kontaktdaten, Transaktionsdaten und technische Informationen eigenständig oder in unserem Auftrag bearbeiten. Welche Partei für welche Verarbeitung verantwortlich ist, richtet sich nach der konkreten Vertrags- und Produktkonfiguration.
 
-Bitte prüfe die Datenschutzhinweise des Zahlungsdienstleisters: [LINK ZUR DATENSCHUTZERKLÄRUNG].
+Bitte prüfe die Datenschutzhinweise des Zahlungsdienstleisters: https://stripe.com/at/privacy.
 
 ## 7. Empfänger und Dienstleister
 
 Daten können an folgende Kategorien von Empfängern weitergegeben werden, soweit dies für die genannten Zwecke erforderlich ist:
 
-Hosting- und Infrastruktur-Anbieter: [ANBIETER, VERTRAGSPARTEI, SERVERSTANDORT].
+Hosting- und Infrastruktur-Anbieter: Supabase.
 
-E-Mail- und Supportanbieter: [RESEND / WEITERE SUPPORTSYSTEME BESTÄTIGEN].
+E-Mail- und Supportanbieter: Resend.
 
-Zahlungs- und Auszahlungsanbieter: [ZAHLUNGSDIENSTLEISTER].
+Zahlungs- und Auszahlungsanbieter: Stripe.
 
 Identitäts- und Betrugspräventionsanbieter: [ANBIETER, FALLS EINGESETZT].
 
 Analyse-, Fehlerdiagnose- und Push-Dienstleister: [ANBIETER, FALLS EINGESETZT].
-
-Versand- und Logistikdienstleister: [ANBIETER ODER KATEGORIE].
 
 Behörden, Gerichte und Rechtsberater, wenn eine gesetzliche Pflicht besteht oder dies zur Wahrung von Rechtsansprüchen erforderlich ist.
 
