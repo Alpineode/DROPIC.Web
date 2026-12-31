@@ -48,3 +48,9 @@ The included vercel.json builds the static website into dist. Import the reposit
 The /api/contact function sends support messages through Resend. Set RESEND_API_KEY, CONTACT_FROM (a sender on your verified domain), and CONTACT_TO (your support inbox) in the Vercel project environment variables, then redeploy. Without these settings the form returns an error. Keep the API key in Vercel environment variables only. The local Node server still stores messages locally.
 
 If the site still returns 500, check the deployment URL and the deployment's Function Logs in Vercel. The error reference alone does not identify the failing code.
+
+## Admin dashboard
+
+`/admin` shows reports and shops waiting for review. Access is checked in the database by `dropic_is_admin()`, not only in the page. Run `supabase/admin_setup.sql` and then `supabase/shop_review.sql` in the Supabase SQL Editor. Both can be run again after changes.
+
+Approving a shop makes it public in the app. Returning a shop needs a message, which the seller reads in the app before submitting again.
