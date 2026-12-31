@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#c4ff36">
+<title>DROPIC Admin</title><link rel="icon" href="assets/dropic-icon.png">
+<link rel="stylesheet" href="admin.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script><script src="admin.js" defer></script>
+</head>
+<body>
+<main class="shell">
+<header><a href="/" class="brand"><img src="assets/dropic-logo.png" alt="DROPIC"></a><span>ADMINISTRATION</span></header>
+<section id="login" class="login-panel">
+<p class="eyebrow">DROPIC / INTERNAL</p><h1>Admin Login</h1><p class="intro">Melde dich mit deinem freigeschalteten DROPIC Admin Konto an.</p>
+<form id="login-form"><label>E Mail<input id="email" type="email" autocomplete="username" required value=""></label><label>Passwort<input id="password" type="password" autocomplete="current-password" required></label><button type="submit">Einloggen</button><p id="login-error" class="error" role="alert"></p></form>
+</section>
+<section id="dashboard" hidden>
+<div class="dash-head"><div><p class="eyebrow">DROPIC / OVERVIEW</p><h1>Dashboard</h1><p id="signed-in" class="intro"></p></div><button id="logout" class="secondary">Abmelden</button></div>
+<p id="notice" class="notice" role="status"></p>
+<div class="stats"><article><span>Registrierte Nutzer</span><strong id="users-count">…</strong></article><article><span>Alle Reports</span><strong id="reports-count">…</strong></article><article><span>Offene Reports</span><strong id="open-count">…</strong></article></div>
+<div class="section-head"><div><p class="eyebrow">MODERATION</p><h2>Reports</h2></div><button id="refresh" class="secondary">Aktualisieren</button></div>
+<div class="table-wrap"><table><thead><tr><th>Report</th><th>Details</th><th>Erstellt</th><th>Status</th><th>Aktion</th></tr></thead><tbody id="reports-body"><tr><td colspan="5">Lade Reports …</td></tr></tbody></table></div>
+</section>
+<footer>DROPIC ADMIN <span>Geschützter Bereich</span></footer>
+</main>
+</body></html>
