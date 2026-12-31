@@ -1,5 +1,11 @@
 {
   "framework": null,
   "buildCommand": "mkdir -p dist && cp index.html admin.html style.css app.js config.js admin.js admin.css dist/ && cp -R assets dist/",
-  "outputDirectory": "dist"
+  "outputDirectory": "dist",
+  "rewrites": [
+    {
+      "source": "/admin",
+      "destination": "/admin.html"
+    }
+  ]
 }
