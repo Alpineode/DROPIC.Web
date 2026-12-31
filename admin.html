@@ -22,6 +22,13 @@
 <div class="section-head"><div><p class="eyebrow">VERIFIZIERUNG</p><h2>Shops prüfen</h2></div><button id="refresh-shops" class="secondary">Aktualisieren</button></div>
 <p id="shops-notice" class="notice" role="status"></p>
 <div id="shops-list" class="shops"></div>
+<div class="section-head"><div><p class="eyebrow">CHAT MODERATION</p><h2>Gemeldete Nachrichten</h2></div><button id="refresh-chats" class="secondary">Aktualisieren</button></div>
+<p class="muted">Du siehst nur gemeldete Nachrichten mit höchstens 5 Nachrichten davor und danach. Jedes Öffnen wird protokolliert.</p>
+<div id="chat-filters" class="filters" role="group" aria-label="Meldungen filtern"></div>
+<p id="chats-notice" class="notice" role="status"></p>
+<div id="chats-list" class="chat-reports"></div>
+<div id="chat-detail" class="shop chat-detail" tabindex="-1" hidden></div>
+<details id="chat-log" class="chat-log"><summary>Protokoll der Moderation</summary><div class="table-wrap"><table><thead><tr><th>Zeit</th><th>Aktion</th><th>Meldung</th><th>Interner Grund</th><th>Moderator</th></tr></thead><tbody id="log-body"></tbody></table></div></details>
 <div class="section-head"><div><p class="eyebrow">MODERATION</p><h2>Reports</h2></div><button id="refresh" class="secondary">Aktualisieren</button></div>
 <div class="table-wrap"><table><thead><tr><th>Report</th><th>Shop</th><th>Gemeldet von</th><th>Details</th><th>Erstellt</th><th>Status</th><th>Aktion</th></tr></thead><tbody id="reports-body"><tr><td colspan="7">Lade Reports …</td></tr></tbody></table></div>
 </section>

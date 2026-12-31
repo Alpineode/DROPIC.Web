@@ -53,4 +53,6 @@ If the site still returns 500, check the deployment URL and the deployment's Fun
 
 `/admin` shows reports and shops waiting for review. Access is checked in the database by `dropic_is_admin()`, not only in the page. Run `supabase/admin_setup.sql` and then `supabase/shop_review.sql` in the Supabase SQL Editor. Both can be run again after changes.
 
+Reported chat messages have their own section. The list shows no message text. Opening a report shows the reported message with up to 5 messages before and after it and is logged. The functions (`dropic_admin_chat_reports`, `dropic_admin_open_chat_report`, `dropic_admin_moderate`, `dropic_admin_moderation_log`) come from the migration `20270101000000_order_chat.sql` in the app repository. Run it before `supabase/admin_setup.sql`.
+
 Approving a shop makes it public in the app. Returning a shop needs a message, which the seller reads in the app before submitting again.

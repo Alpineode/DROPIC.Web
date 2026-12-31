@@ -65,6 +65,12 @@ Rechtsansprüche geltend zu machen, auszuüben oder abzuwehren.
 
 Marketing nur im Rahmen der anwendbaren gesetzlichen Vorgaben und erforderlicher Einwilligungen zu versenden.
 
+### Nachrichten zwischen Käufern und Shops
+
+Nach einem Kauf kannst du dem Shop zu deiner Bestellung schreiben. Lesen können den Chat du und der Shop. Wir überwachen Chats nicht dauerhaft. Wird eine Nachricht gemeldet, speichern wir eine Kopie dieser Nachricht mit höchstens 5 Nachrichten davor und danach. Berechtigte Moderatorinnen und Moderatoren prüfen diesen Ausschnitt. Jeder Zugriff wird protokolliert. Bei Verstössen können wir verwarnen oder Chats und Konten sperren. Betroffene erfahren den Grund und die Dauer.
+
+[RECHTLICH PRÜFEN: Rechtsgrundlage, Beschwerdeweg bei Sperren und technischer Zugriff des Hosting-Anbieters.]
+
 ## 5. Kontaktformular der Website
 
 Wenn du das Kontaktformular verwendest, bearbeiten wir deinen Namen, deine E-Mail-Adresse, das gewählte Thema und deine Nachricht, um die Anfrage zu beantworten und den Support zu dokumentieren.
@@ -117,7 +123,9 @@ Wir speichern personenbezogene Daten nur so lange, wie dies für die genannten Z
 
 Kontodaten werden grundsätzlich während der Kontobeziehung gespeichert. Transaktions-, Buchhaltungs- und Steuerdaten können aufgrund gesetzlicher Pflichten länger aufbewahrt werden. Supportanfragen werden gelöscht oder anonymisiert, sobald sie nicht mehr benötigt werden und keine Aufbewahrungspflicht oder berechtigten Interessen entgegenstehen.
 
-Konkrete Fristen: [AUFBEWAHRUNGSFRISTEN PRO DATENKATEGORIE FESTLEGEN.]
+Vorläufig für Chats: Nachrichten 24 Monate, Kopien gemeldeter Nachrichten 6 Monate nach Abschluss der Meldung, Protokoll der Moderation 24 Monate. Löschst du als Käufer dein Konto, löschen wir deine Chats sofort. [RECHTLICH PRÜFEN.]
+
+Weitere konkrete Fristen: [AUFBEWAHRUNGSFRISTEN PRO DATENKATEGORIE FESTLEGEN.]
 
 ## 11. Datensicherheit
 

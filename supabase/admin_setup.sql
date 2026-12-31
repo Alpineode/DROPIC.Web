@@ -1,5 +1,5 @@
 -- DROPIC website admin setup
--- Run this script in Supabase SQL Editor. It does not expose the service role key.
+-- Run this script in Supabase SQL Editor after the migrations of the app repository. It does not expose the service role key.
 create or replace function public.dropic_is_admin()
 returns boolean
 language sql
@@ -32,8 +32,9 @@ begin
     raise exception 'Not authorized';
   end if;
   select count(*) into v_users from auth.users;
-  select count(*) into v_reports from public.reports;
-  select count(*) into v_open from public.reports where status <> 'done';
+  -- Reports about chat messages are private and have their own logged functions, see the app repository.
+  select count(*) into v_reports from public.reports where kind <> 'message';
+  select count(*) into v_open from public.reports where status <> 'done' and kind <> 'message';
 
   select coalesce(
     jsonb_agg(
@@ -48,7 +49,7 @@ begin
     ), '[]'::jsonb
   )
   into v_rows
-  from (select * from public.reports order by created_at desc limit 250) r
+  from (select * from public.reports where kind <> 'message' order by created_at desc limit 250) r
   left join auth.users u on u.id = r.account_id
   left join public.brands b on b.id = r.target_id
   left join public.products p on p.id = r.target_id
@@ -74,8 +75,10 @@ as $$
 begin
   if not public.dropic_is_admin() then raise exception 'Not authorized'; end if;
   if p_status not in ('open','in_progress','done') then raise exception 'Invalid status'; end if;
-  update public.reports set status = p_status where id::text = p_report_id;
-  return found;
+  update public.reports set status = p_status where id::text = p_report_id and kind <> 'message';
+  if not found then return false; end if;
+  perform public.log_moderation(p_report_id::bigint, 'status', p_status);
+  return true;
 end;
 $$;
 
