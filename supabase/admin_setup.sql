@@ -56,7 +56,7 @@ declare
   v_id_type text;
 begin
   if not public.dropic_is_admin() then raise exception 'Not authorized'; end if;
-  if p_status not in ('open','in_review','resolved') then raise exception 'Invalid status'; end if;
+  if p_status not in ('open','done') then raise exception 'Invalid status'; end if;
   select column_name into v_status_col
     from information_schema.columns
     where table_schema='public' and table_name='reports'
