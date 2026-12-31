@@ -1,8 +1,8 @@
 // Complete these fields before publication.
 window.DROPIC_CONFIG = {
   appStoreUrl: "https://apps.apple.com/us/search?term=Dropic",
-  supabaseUrl: "",
-  supabaseAnonKey: "",
+  supabaseUrl: "https://qloplnrxwquvngyoccgy.supabase.co/rest/v1/",
+  supabaseAnonKey: "sb_publishable_G6vB6aeluFaQ44iLw3MZDQ_3vKcR9ls",
   companyName: "Alpineode",
   legalName: "",
   address: "",
