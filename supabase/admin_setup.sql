@@ -35,7 +35,7 @@ begin
         and column_name in ('status','state')
       order by case column_name when 'status' then 1 else 2 end limit 1;
     if v_status_col is not null then
-      execute format('select count(*) from public.reports where lower(coalesce(%I::text, ''''open'''')) not in (''''resolved'''',''''closed'''',''''done'''',''''erledigt'''')',v_status_col) into v_open;
+      execute format('select count(*) from public.reports where lower(coalesce(%I::text, %L)) not in (%L,%L,%L,%L)',v_status_col,'open','resolved','closed','done','erledigt') into v_open;
     else
       v_open := v_reports;
     end if;
