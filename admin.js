@@ -28,12 +28,14 @@
     const reports=data.reports || [];
     tbody.innerHTML=reports.length ? reports.map((r,i)=>{
       const id=r.id ?? r.report_id ?? "";
-      const title=r.reason ?? r.type ?? r.category ?? r.title ?? "Report";
-      const details=r.description ?? r.message ?? r.details ?? JSON.stringify(r);
-      const created=r.created_at ?? r.inserted_at;
-      const status=r.status ?? (r.resolved===true ? "done" : "open");
-      return '<tr><td><div class="report-title">'+esc(title)+'</div><span class="muted">'+esc(id)+'</span></td><td>'+esc(details)+'</td><td>'+esc(pretty(created))+'</td><td><select class="status-select" data-status="'+esc(id)+'"><option value="open" '+(["open","offen","pending"].includes(String(status).toLowerCase())?"selected":"")+'>Offen</option><option value="done" '+(["done","resolved","erledigt","closed"].includes(String(status).toLowerCase())?"selected":"")+'>Erledigt</option></select></td><td><button class="secondary save-status" data-id="'+esc(id)+'">Speichern</button></td></tr>';
-    }).join("") : '<tr><td colspan="5">Noch keine Reports vorhanden.</td></tr>';
+      const title=r.reason ?? "Report";
+      const details=r.note ?? "Keine weiteren Angaben";
+      const created=r.created_at;
+      const status=r.status ?? "open";
+      const shop=r.shop_name ?? r.target_name ?? r.target_id ?? "Unbekannt";
+      const email=r.reporter_email ?? "Nicht verfügbar";
+      return '<tr><td><div class="report-title">'+esc(title)+'</div><span class="muted">#'+esc(id)+' · '+esc(r.kind ?? "")+'</span></td><td>'+esc(shop)+'</td><td>'+esc(email)+'</td><td>'+esc(details)+'</td><td>'+esc(pretty(created))+'</td><td><select class="status-select" data-status="'+esc(id)+'"><option value="open" '+(status==="open"?"selected":"")+' >Offen</option><option value="in_progress" '+(status==="in_progress"?"selected":"")+' >In Bearbeitung</option><option value="done" '+(status==="done"?"selected":"")+' >Erledigt</option></select></td><td><button class="secondary save-status" data-id="'+esc(id)+'">Speichern</button></td></tr>';
+    }).join("") : '<tr><td colspan="7">Noch keine Reports vorhanden.</td></tr>';
     tbody.querySelectorAll(".save-status").forEach(button=>button.addEventListener("click",async()=>{
       const id=button.dataset.id, status=tbody.querySelector('[data-status="'+CSS.escape(id)+'"]').value;
       button.disabled=true; notice.textContent="Status wird gespeichert …";
