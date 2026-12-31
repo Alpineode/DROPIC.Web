@@ -10,6 +10,12 @@ as $$
   select lower(coalesce(auth.jwt() ->> 'email','')) = 'jurihrovat@icloud.com'
 $$;
 
+-- Reports use open, in_progress and done.
+alter table public.reports drop constraint if exists reports_status_check;
+alter table public.reports
+  add constraint reports_status_check
+  check (status = any (array['open'::text, 'in_progress'::text, 'done'::text]));
+
 create or replace function public.dropic_admin_overview()
 returns jsonb
 language plpgsql
@@ -21,27 +27,41 @@ declare
   v_reports bigint := 0;
   v_open bigint := 0;
   v_rows jsonb := '[]'::jsonb;
-  v_status_col text;
 begin
   if not public.dropic_is_admin() then
     raise exception 'Not authorized';
   end if;
   select count(*) into v_users from auth.users;
-  if to_regclass('public.reports') is not null then
-    execute 'select count(*) from public.reports' into v_reports;
-    select column_name into v_status_col
-      from information_schema.columns
-      where table_schema='public' and table_name='reports'
-        and column_name in ('status','state')
-      order by case column_name when 'status' then 1 else 2 end limit 1;
-    if v_status_col is not null then
-      execute format('select count(*) from public.reports where lower(coalesce(%I::text, %L)) not in (%L,%L,%L,%L)',v_status_col,'open','resolved','closed','done','erledigt') into v_open;
-    else
-      v_open := v_reports;
-    end if;
-    execute 'select coalesce(jsonb_agg(to_jsonb(x) order by to_jsonb(x)->>''created_at'' desc), ''[]''::jsonb) from (select * from public.reports limit 250) x' into v_rows;
-  end if;
-  return jsonb_build_object('user_count',v_users,'report_count',v_reports,'open_report_count',v_open,'reports',v_rows);
+  select count(*) into v_reports from public.reports;
+  select count(*) into v_open from public.reports where status <> 'done';
+
+  select coalesce(
+    jsonb_agg(
+      to_jsonb(r) ||
+      jsonb_build_object(
+        'reporter_email', u.email,
+        'target_name', coalesce(b.name, p.name, ip.title, r.target_id),
+        'shop_name', coalesce(b.name, pb.name, ib.name),
+        'target_kind', r.kind
+      )
+      order by r.created_at desc
+    ), '[]'::jsonb
+  )
+  into v_rows
+  from (select * from public.reports order by created_at desc limit 250) r
+  left join auth.users u on u.id = r.account_id
+  left join public.brands b on b.id = r.target_id
+  left join public.products p on p.id = r.target_id
+  left join public.brands pb on pb.id = p.brand_id
+  left join public.inspiration_posts ip on ip.id = r.target_id
+  left join public.brands ib on ib.id = ip.brand_id;
+
+  return jsonb_build_object(
+    'user_count',v_users,
+    'report_count',v_reports,
+    'open_report_count',v_open,
+    'reports',v_rows
+  );
 end;
 $$;
 
@@ -51,25 +71,10 @@ language plpgsql
 security definer
 set search_path = ''
 as $$
-declare
-  v_status_col text;
-  v_id_type text;
 begin
   if not public.dropic_is_admin() then raise exception 'Not authorized'; end if;
-  if p_status not in ('open','done') then raise exception 'Invalid status'; end if;
-  select column_name into v_status_col
-    from information_schema.columns
-    where table_schema='public' and table_name='reports'
-      and column_name in ('status','state')
-    order by case column_name when 'status' then 1 else 2 end limit 1;
-  if v_status_col is null then raise exception 'Reports table has no status or state column'; end if;
-  select data_type into v_id_type from information_schema.columns
-    where table_schema='public' and table_name='reports' and column_name='id';
-  if v_id_type='uuid' then
-    execute format('update public.reports set %I=$1 where id=$2::uuid',v_status_col) using p_status,p_report_id;
-  else
-    execute format('update public.reports set %I=$1 where id::text=$2',v_status_col) using p_status,p_report_id;
-  end if;
+  if p_status not in ('open','in_progress','done') then raise exception 'Invalid status'; end if;
+  update public.reports set status = p_status where id::text = p_report_id;
   return found;
 end;
 $$;
