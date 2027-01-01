@@ -4,21 +4,23 @@ A minimal fashion landing page with a prominent logo, buy and sell sections, a d
 
 ## Run locally
 
-Install Node.js 18 or newer, then run from the repository root
+Install Node.js 24, then run from the repository root
 
 ```sh
+npm ci
+npm test
 npm start
 ```
 
-Open http://localhost:3000. No additional packages are required.
+Open http://localhost:3000. Use npm run build for the hosted site. The local support server is only for development, never expose it to the internet.
 
 ## Customize
 
 Edit `config.js` to set the direct App Store URL, legal company name, address, representative, contact email, registration details and hosting information. Until a direct URL is supplied, the button opens an App Store search for Dropic.
 
-The legal notices in `app.js` are drafts. Complete and review them for the applicable jurisdictions and actual data processing before publication.
+The legal notices in `pages.mjs` are drafts. Complete and review them for the applicable jurisdictions and actual data processing before publication.
 
-Page content is in `index.html`, styling in `style.css`, and form and legal interactions in `app.js`. Logos and images are in `assets/`. The supplied Dropic wordmark uses the original logo artwork. All other text uses Arial with a standard sans-serif fallback.
+Page content is in `index.html`, styling in `style.css`, and form and legal interactions in `pages.mjs`. Logos and images are in `assets/`. The supplied Dropic wordmark uses the original logo artwork. All other text uses Arial with a standard sans-serif fallback.
 
 ## Support form
 
@@ -51,8 +53,15 @@ If the site still returns 500, check the deployment URL and the deployment's Fun
 
 ## Admin dashboard
 
-`/admin` shows reports and shops waiting for review. Access is checked in the database by `dropic_is_admin()`, not only in the page. Run `supabase/admin_setup.sql` and then `supabase/shop_review.sql` in the Supabase SQL Editor. Both can be run again after changes.
+`/admin` shows reports and shops waiting for review. Access is checked in the database by `dropic_is_admin()`, not only in the page. First install `services/api/ops/admin_access.sql` from Alpineode/DROPIC. Run `supabase/admin_setup.sql` and then `supabase/shop_review.sql` in the Supabase SQL Editor. Both can be run again after changes.
 
 Reported chat messages have their own section. The list shows no message text. Opening a report shows the reported message with up to 5 messages before and after it and is logged. The functions (`dropic_admin_chat_reports`, `dropic_admin_open_chat_report`, `dropic_admin_moderate`, `dropic_admin_moderation_log`) come from the migration `20270101000000_order_chat.sql` in the app repository. Run it before `supabase/admin_setup.sql`.
 
 Approving a shop makes it public in the app. Returning a shop needs a message, which the seller reads in the app before submitting again.
+
+
+## Release configuration
+
+Admin access now requires a verified authenticator factor on a dedicated account and its Auth UUID in dropic_private.admins. No email authorises access. Follow the DROPIC launch runbook before switching the console. Sign out any old admin sessions. The dashboard uses the first verified TOTP factor and keeps the session in memory. Test the login, report workflow, idle timeout and revocation in staging.
+
+Before publishing, replace the draft text in pages.mjs with approved copy, including operator, retention and transfer details, and check every contact. Keep the Supabase origin in vercel.json aligned with config.js when changing projects. Confirm the deployed /privacy, /terms, /community-guidelines, /support, /imprint and /delete-account URLs without login. Confirm Turnstile, rate limiting and mail delivery separately.

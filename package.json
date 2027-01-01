@@ -2,5 +2,12 @@
   "name": "dropic-landingpage",
   "private": true,
   "version": "1.0.0",
-  "scripts": {"start": "node server.mjs"}
+  "scripts": {
+    "start": "node server.mjs",
+    "build": "node build.mjs",
+    "test": "node --test site.test.mjs"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "2.121.0"
+  }
 }

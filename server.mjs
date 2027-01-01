@@ -1,3 +1,4 @@
+import {pages,render} from "./pages.mjs";
 import http from "node:http";
 import {readFile, appendFile, mkdir} from "node:fs/promises";
 import {fileURLToPath} from "node:url";
@@ -25,12 +26,14 @@ const server = http.createServer(async (req,res) => {
       const message = String(data.message || "").trim(), subject = String(data.subject || "");
       if (!name || name.length > 120 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254 || !message || message.length > 5000 || !["App support","General question","Selling as a brand","Feedback"].includes(subject) || !data.consent)
         return reply(res,400,'{"ok":false}');
-      await mkdir(dataDir,{recursive:true});
-      await appendFile(path.join(dataDir,"messages.jsonl"), JSON.stringify({receivedAt:new Date().toISOString(),name,email,subject,message})+"\n","utf8");
+      await mkdir(dataDir,{recursive:true,mode:0o700});
+      await appendFile(path.join(dataDir,"messages.jsonl"), JSON.stringify({receivedAt:new Date().toISOString(),name,email,subject,message})+"\n",{encoding:"utf8",mode:0o600});
       return reply(res,201,'{"ok":true}');
     }
     if (req.method !== "GET" && req.method !== "HEAD") return reply(res,405,'{"ok":false}');
     const file = pathname === "/" ? "index.html" : pathname.slice(1);
+    if (Object.hasOwn(pages,file))
+      return reply(res,200,req.method === "HEAD" ? "" : render(file),types[".html"]);
     const asset = /^assets\/[a-zA-Z0-9_-]+\.(png|jpg)$/.test(file);
     if (!publicFiles.has(file) && !asset) return reply(res,404,"Not found","text/plain");
     const content = await readFile(path.join(root,file));

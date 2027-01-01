@@ -3,18 +3,33 @@
   const login = document.querySelector("#login"), dashboard = document.querySelector("#dashboard");
   const loginForm = document.querySelector("#login-form"), loginError = document.querySelector("#login-error");
   const notice = document.querySelector("#notice"), tbody = document.querySelector("#reports-body");
-  const allowedEmail = "jurihrovat@icloud.com";
   const shopsList = document.querySelector("#shops-list"), shopsNotice = document.querySelector("#shops-notice"), shopsCount = document.querySelector("#shops-count");
   let client;
   const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const pretty = value => value ? new Date(value).toLocaleString("de-CH") : "Nicht angegeben";
   function message(error) { return error?.message || "Unbekannter Fehler"; }
-  function showLogin() { login.hidden=false; dashboard.hidden=true; shopsList.replaceChildren(); clearChats(); }
+  let timer;
+  async function logout() {
+    showLogin();
+    try { await client.auth.signOut({scope:"local"}); } finally { location.replace(location.pathname); }
+  }
+  function resetTimer() {
+    clearTimeout(timer);
+    if (!dashboard.hidden) timer = setTimeout(logout, 15 * 60 * 1000);
+  }
+  for (const event of ["pointerdown","keydown"]) document.addEventListener(event, resetTimer);
+  function showLogin() {
+    clearTimeout(timer);
+    loginForm.reset();
+    tbody.replaceChildren();
+    document.querySelector("#signed-in").textContent = "";
+    login.hidden=false; dashboard.hidden=true; shopsList.replaceChildren(); clearChats(); }
   async function showDashboard(user) {
-    if ((user.email || "").toLowerCase() !== allowedEmail) {
-      await client.auth.signOut(); showLogin(); loginError.textContent="Dieses Konto hat keine Admin Berechtigung."; return;
+    const access = await client.rpc("dropic_is_admin");
+    if (access.error || access.data !== true) {
+      throw new Error("Access denied");
     }
-    login.hidden=true; dashboard.hidden=false;
+    login.hidden=true; dashboard.hidden=false; resetTimer();
     document.querySelector("#signed-in").textContent = "Angemeldet als " + user.email;
     await Promise.all([loadDashboard(), loadShops(), loadChats()]);
   }
@@ -188,12 +203,29 @@
     event.preventDefault();loginError.textContent="";
     if(!client){loginError.textContent="Supabase ist noch nicht konfiguriert. Bitte Projekt URL und anon key in config.js hinterlegen.";return;}
     const button=loginForm.querySelector("button");button.disabled=true;
-    const {data,error}=await client.auth.signInWithPassword({email:document.querySelector("#email").value.trim(),password:document.querySelector("#password").value});
-    button.disabled=false;
-    if(error){loginError.textContent="Anmeldung fehlgeschlagen. E Mail oder Passwort prüfen.";return;}
-    await showDashboard(data.user);
+    const password = document.querySelector("#password");
+    const otp = document.querySelector("#otp");
+    const code = otp.value;
+    const credentials = { email: document.querySelector("#email").value.trim(), password: password.value };
+    password.value = otp.value = "";
+    try {
+      const {data,error} = await client.auth.signInWithPassword(credentials);
+      if (error) throw error;
+      const factors = await client.auth.mfa.listFactors();
+      const factor = factors.data?.totp?.find(f => f.status === "verified");
+      if (!factor) throw new Error("MFA required");
+      const verified = await client.auth.mfa.challengeAndVerify({factorId:factor.id, code});
+      if (verified.error) throw verified.error;
+      await showDashboard(data.user);
+    } catch {
+      showLogin();
+      loginError.textContent="Anmeldung fehlgeschlagen. Zugang und Authenticator-Code prüfen.";
+      await client.auth.signOut({scope:"local"});
+    } finally {
+      button.disabled=false;
+    }
   });
-  document.querySelector("#logout").addEventListener("click",async()=>{await client.auth.signOut();showLogin();});
+  document.querySelector("#logout").addEventListener("click",logout);
   document.querySelector("#refresh").addEventListener("click",loadDashboard);
   document.querySelector("#refresh-shops").addEventListener("click",loadShops);
   shopsList.addEventListener("click",event=>{const button=event.target.closest("[data-review]");if(button)reviewShop(button);});
@@ -209,9 +241,9 @@
     form.elements.message.value=templates[action] || "";
   });
   chatLog.addEventListener("toggle",()=>{if(chatLog.open)loadLog();});
-  document.querySelector("#email").value=allowedEmail;
   if(!window.supabase || !cfg.supabaseUrl || !cfg.supabaseAnonKey){showLogin();loginError.textContent="Supabase Konfiguration fehlt noch in config.js.";return;}
-  client=window.supabase.createClient(cfg.supabaseUrl,cfg.supabaseAnonKey);
-  client.auth.getSession().then(({data})=>{if(data.session)showDashboard(data.session.user);});
+  // Remove the legacy persistent dashboard session when switching to memory-only auth.
+  localStorage.removeItem("sb-" + new URL(cfg.supabaseUrl).hostname.split(".")[0] + "-auth-token");
+  client=window.supabase.createClient(cfg.supabaseUrl,cfg.supabaseAnonKey, {auth:{persistSession:false,detectSessionInUrl:false}});
   client.auth.onAuthStateChange((_event,session)=>{if(!session)showLogin();});
 })();

@@ -1,14 +1,14 @@
 -- DROPIC website admin setup
 -- Run this script in Supabase SQL Editor after the migrations of the app repository. It does not expose the service role key.
-create or replace function public.dropic_is_admin()
-returns boolean
-language sql
-stable
-security definer
-set search_path = ''
-as $$
-  select lower(coalesce(auth.jwt() ->> 'email','')) = 'jurihrovat@icloud.com'
-$$;
+-- First apply services/api/ops/admin_access.sql in Alpineode/DROPIC.
+-- Never replace its UUID + MFA check with an email check.
+begin;
+do $$
+begin
+  if to_regclass('dropic_private.admins') is null or to_regprocedure('public.dropic_is_admin()') is null then
+    raise exception 'Install admin_access.sql first';
+  end if;
+end $$;
 
 -- Reports use open, in_progress and done.
 alter table public.reports drop constraint if exists reports_status_check;
@@ -86,3 +86,5 @@ revoke all on function public.dropic_admin_overview() from public, anon;
 revoke all on function public.dropic_admin_set_report_status(text,text) from public, anon;
 grant execute on function public.dropic_admin_overview() to authenticated;
 grant execute on function public.dropic_admin_set_report_status(text,text) to authenticated;
+
+commit;
