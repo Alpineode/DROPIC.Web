@@ -13,7 +13,15 @@
 <header><a href="/" class="brand"><img src="assets/dropic-logo.png" alt="DROPIC"></a><span>ADMINISTRATION</span></header>
 <section id="login" class="login-panel">
 <p class="eyebrow">DROPIC / INTERNAL</p><h1>Admin Login</h1><p class="intro">Melde dich mit deinem freigeschalteten DROPIC Admin Konto an.</p>
-<form id="login-form"><label>E Mail<input id="email" type="email" autocomplete="username" required value=""></label><label>Passwort<input id="password" type="password" autocomplete="current-password" required></label><label>Authenticator-Code<input id="otp" autocomplete="one-time-code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required></label><button type="submit">Einloggen</button><p id="login-error" class="error" role="alert"></p></form>
+<form id="login-form"><label>E Mail<input id="email" type="email" autocomplete="username" required value=""></label><label>Passwort<input id="password" type="password" autocomplete="current-password" required></label><button type="submit">Weiter</button></form>
+<form id="mfa-form" hidden>
+<div id="mfa-setup" hidden><h2>Authenticator einrichten</h2>
+<ol><li>Öffne auf deinem Handy eine Authenticator-App, zum Beispiel Google Authenticator.</li><li>Tippe auf Plus und scanne diesen QR-Code.</li><li>Gib unten den 6-stelligen Code aus der App ein.</li></ol>
+<img id="mfa-qr" alt="QR-Code für die Authenticator-App" width="200" height="200">
+<details><summary>QR-Code geht nicht?</summary><p>Gib diesen Schlüssel in der Authenticator-App ein. Zeige ihn niemandem.</p><code id="mfa-secret"></code></details></div>
+<label>Authenticator-Code<input id="otp" autocomplete="one-time-code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required></label>
+<button type="submit">Einloggen</button><button id="mfa-cancel" type="button" class="secondary">Abbrechen</button></form>
+<p id="login-error" class="error" role="alert"></p>
 </section>
 <section id="dashboard" hidden>
 <div class="dash-head"><div><p class="eyebrow">DROPIC / OVERVIEW</p><h1>Dashboard</h1><p id="signed-in" class="intro"></p></div><button id="logout" class="secondary">Abmelden</button></div>

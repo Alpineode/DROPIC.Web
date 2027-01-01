@@ -33,3 +33,11 @@
 .chat-log{margin-bottom:56px}
 .chat-log summary{cursor:pointer;font-weight:700;padding:12px 0}
 @media(max-width:680px){.chat-report{flex-wrap:wrap}.chat-report div{flex-basis:100%}}
+#mfa-form{margin-top:4px}
+#mfa-setup h2{margin:0 0 12px;font-size:20px}
+#mfa-setup ol{margin:0 0 16px;padding-left:20px;font-size:14px;line-height:1.5}
+#mfa-setup li+li{margin-top:6px}
+#mfa-qr{display:block;margin:0 auto 16px;background:#fff}
+#mfa-setup summary{cursor:pointer;font-size:13px}
+#mfa-setup details p{font-size:13px;line-height:1.5}
+#mfa-secret{overflow-wrap:anywhere;font-size:14px;user-select:all}

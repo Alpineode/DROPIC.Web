@@ -2,6 +2,7 @@
   const cfg = window.DROPIC_CONFIG || {};
   const login = document.querySelector("#login"), dashboard = document.querySelector("#dashboard");
   const loginForm = document.querySelector("#login-form"), loginError = document.querySelector("#login-error");
+  const mfaForm = document.querySelector("#mfa-form"), mfaSetup = document.querySelector("#mfa-setup"), otp = document.querySelector("#otp");
   const notice = document.querySelector("#notice"), tbody = document.querySelector("#reports-body");
   const shopsList = document.querySelector("#shops-list"), shopsNotice = document.querySelector("#shops-notice"), shopsCount = document.querySelector("#shops-count");
   let client;
@@ -9,26 +10,30 @@
   const pretty = value => value ? new Date(value).toLocaleString("de-CH") : "Nicht angegeben";
   function message(error) { return error?.message || "Unbekannter Fehler"; }
   let timer;
+  // Second sign-in step: the authenticator to check and whether it was just set up.
+  let pending = null;
   async function logout() {
     showLogin();
     try { await client.auth.signOut({scope:"local"}); } finally { location.replace(location.pathname); }
   }
   function resetTimer() {
     clearTimeout(timer);
-    if (!dashboard.hidden) timer = setTimeout(logout, 15 * 60 * 1000);
+    if (!dashboard.hidden || !mfaForm.hidden) timer = setTimeout(logout, 15 * 60 * 1000);
   }
   for (const event of ["pointerdown","keydown"]) document.addEventListener(event, resetTimer);
   function showLogin() {
     clearTimeout(timer);
-    loginForm.reset();
+    loginForm.reset(); loginForm.hidden=false;
+    pending=null; mfaForm.reset(); mfaForm.hidden=mfaSetup.hidden=true;
+    document.querySelector("#mfa-qr").removeAttribute("src");
+    document.querySelector("#mfa-secret").textContent="";
     tbody.replaceChildren();
     document.querySelector("#signed-in").textContent = "";
     login.hidden=false; dashboard.hidden=true; shopsList.replaceChildren(); clearChats(); }
   async function showDashboard(user) {
-    const access = await client.rpc("dropic_is_admin");
-    if (access.error || access.data !== true) {
-      throw new Error("Access denied");
-    }
+    mfaForm.hidden=mfaSetup.hidden=true; pending=null;
+    document.querySelector("#mfa-qr").removeAttribute("src");
+    document.querySelector("#mfa-secret").textContent="";
     login.hidden=true; dashboard.hidden=false; resetTimer();
     document.querySelector("#signed-in").textContent = "Angemeldet als " + user.email;
     await Promise.all([loadDashboard(), loadShops(), loadChats()]);
@@ -204,27 +209,76 @@
     if(!client){loginError.textContent="Supabase ist noch nicht konfiguriert. Bitte Projekt URL und anon key in config.js hinterlegen.";return;}
     const button=loginForm.querySelector("button");button.disabled=true;
     const password = document.querySelector("#password");
-    const otp = document.querySelector("#otp");
-    const code = otp.value;
     const credentials = { email: document.querySelector("#email").value.trim(), password: password.value };
-    password.value = otp.value = "";
+    password.value = "";
     try {
       const {data,error} = await client.auth.signInWithPassword(credentials);
       if (error) throw error;
-      const factors = await client.auth.mfa.listFactors();
-      const factor = factors.data?.totp?.find(f => f.status === "verified");
-      if (!factor) throw new Error("MFA required");
-      const verified = await client.auth.mfa.challengeAndVerify({factorId:factor.id, code});
-      if (verified.error) throw verified.error;
-      await showDashboard(data.user);
+      await askForCode(data.user);
     } catch {
-      showLogin();
-      loginError.textContent="Anmeldung fehlgeschlagen. Zugang und Authenticator-Code prüfen.";
-      await client.auth.signOut({scope:"local"});
+      await cancelLogin("Anmeldung fehlgeschlagen. E Mail und Passwort prüfen.");
     } finally {
       button.disabled=false;
     }
   });
+  async function cancelLogin(text) {
+    showLogin();
+    loginError.textContent=text;
+    await client.auth.signOut({scope:"local"});
+  }
+  async function askForCode(user) {
+    const factors = await client.auth.mfa.listFactors();
+    if (factors.error) throw factors.error;
+    const totp = factors.data.all.filter(f => f.factor_type === "totp");
+    const factor = totp.find(f => f.status === "verified");
+    if (factor) pending = {user, factorId:factor.id, isNew:false};
+    else {
+      // Setups that were started but never confirmed cannot be shown again.
+      for (const old of totp) {
+        const removed = await client.auth.mfa.unenroll({factorId:old.id});
+        if (removed.error) throw removed.error;
+      }
+      const {data,error} = await client.auth.mfa.enroll({factorType:"totp",issuer:"DROPIC Admin",friendlyName:"DROPIC Admin"});
+      if (error) throw error;
+      pending = {user, factorId:data.id, isNew:true};
+      const svg = data.totp.qr_code.replace(/^data:image\/svg\+xml;utf-8,/,"");
+      document.querySelector("#mfa-qr").src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+      document.querySelector("#mfa-secret").textContent = data.totp.secret;
+    }
+    mfaSetup.hidden = !pending.isNew;
+    loginForm.hidden=true; mfaForm.hidden=false; resetTimer(); otp.focus();
+  }
+  mfaForm.addEventListener("submit",async event=>{
+    event.preventDefault();loginError.textContent="";
+    if (!pending) return;
+    const {user,factorId,isNew} = pending, code = otp.value;
+    const button=mfaForm.querySelector("button");button.disabled=true;
+    otp.value="";
+    try {
+      const verified = await client.auth.mfa.challengeAndVerify({factorId, code});
+      if (verified.error) {
+        loginError.textContent = verified.error.code === "mfa_verification_failed"
+          ? "Der Code stimmt nicht. Bitte den aktuellen Code aus der App eingeben."
+          : "Der Code konnte nicht geprüft werden. Bitte nochmals versuchen.";
+        otp.focus();
+        return;
+      }
+      const access = await client.rpc("dropic_is_admin");
+      if (access.error) { await cancelLogin("Der Zugang konnte nicht geprüft werden. Bitte nochmals anmelden."); return; }
+      if (access.data !== true) {
+        // Leave no authenticator on a normal account: it would block password changes in the app.
+        if (isNew) await client.auth.mfa.unenroll({factorId});
+        await cancelLogin("Dieses Konto hat keine Admin Berechtigung.");
+        return;
+      }
+      await showDashboard(user);
+    } catch {
+      await cancelLogin("Anmeldung fehlgeschlagen. Bitte nochmals versuchen.");
+    } finally {
+      button.disabled=false;
+    }
+  });
+  document.querySelector("#mfa-cancel").addEventListener("click",logout);
   document.querySelector("#logout").addEventListener("click",logout);
   document.querySelector("#refresh").addEventListener("click",loadDashboard);
   document.querySelector("#refresh-shops").addEventListener("click",loadShops);

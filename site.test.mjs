@@ -19,3 +19,11 @@ test("admin loads local code with browser protections",()=>{
   assert.match(read("admin.js"),/rpc\("dropic_is_admin"\)/);
   assert.match(config.headers[0].headers.find(h=>h.key==="Content-Security-Policy").value,/frame-ancestors 'none'/);
 });
+test("a first login sets up the authenticator and cleans up after denied accounts",()=>{
+  const js = read("admin.js"), html = read("admin.html");
+  for (const id of ["mfa-form","mfa-setup","mfa-qr","mfa-secret","mfa-cancel","otp"]) assert.ok(html.includes('id="'+id+'"'));
+  assert.match(js,/mfa\.enroll\(/);
+  assert.match(js,/if \(isNew\) await client\.auth\.mfa\.unenroll/);
+  assert.ok(js.indexOf('rpc("dropic_is_admin")') < js.indexOf("await showDashboard(user)"));
+  assert.match(config.headers[0].headers.find(h=>h.key==="Content-Security-Policy").value,/img-src [^;]*data:/);
+});

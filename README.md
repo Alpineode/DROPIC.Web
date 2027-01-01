@@ -62,6 +62,10 @@ Approving a shop makes it public in the app. Returning a shop needs a message, w
 
 ## Release configuration
 
-Admin access now requires a verified authenticator factor on a dedicated account and its Auth UUID in dropic_private.admins. No email authorises access. Follow the DROPIC launch runbook before switching the console. Sign out any old admin sessions. The dashboard uses the first verified TOTP factor and keeps the session in memory. Test the login, report workflow, idle timeout and revocation in staging.
+Admin access now requires a verified authenticator factor on a dedicated account and its Auth UUID in dropic_private.admins. No email authorises access. Follow the DROPIC launch runbook before switching the console. Sign out any old admin sessions. The dashboard uses the first verified TOTP factor and keeps the session in memory.
+
+An account without an authenticator sets one up at its first login on `/admin`: the page shows a QR code, and the first code from the app confirms it. Whoever logs in first with the password sets up the authenticator, so do this right after adding an account to `dropic_private.admins`. If the account is not in that table, the page denies access and removes the new authenticator again. For a lost phone the project owner removes the factor of that account as database owner, and the next login shows a new QR code. While an authenticator is set up, Supabase only allows password changes after entering a code, so the password reset in the app does not work for admin accounts.
+
+Test the login, report workflow, idle timeout and revocation in staging.
 
 Before publishing, replace the draft text in pages.mjs with approved copy, including operator, retention and transfer details, and check every contact. Keep the Supabase origin in vercel.json aligned with config.js when changing projects. Confirm the deployed /privacy, /terms, /community-guidelines, /support, /imprint and /delete-account URLs without login. Confirm Turnstile, rate limiting and mail delivery separately.
